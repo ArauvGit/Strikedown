@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b5lwba68n05lo"]
+
+[ext_resource type="Script" uid="uid://c3ui0mcp3s6bk" path="res://Scripts/health.gd" id="1_sg1se"]
+
+[node name="health" type="ProgressBar" unique_id=1998450155]
+offset_right = 167.0
+offset_bottom = 27.0
+show_percentage = false
+script = ExtResource("1_sg1se")
