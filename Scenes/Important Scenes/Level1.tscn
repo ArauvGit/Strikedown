@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dxj0netjr7n4t" path="res://Scenes/Gameplay Components/collision_component.tscn" id="2_pvnn6"]
 [ext_resource type="Script" uid="uid://bhmodfss0xohj" path="res://Scripts/camera.gd" id="2_ronv5"]
 [ext_resource type="PackedScene" uid="uid://dfd53hbodlrx4" path="res://Scenes/Gameplay Components/movement_component.tscn" id="3_gq7aj"]
+[ext_resource type="Script" uid="uid://dpc44hjo4nmq7" path="res://Scripts/combat_component.gd" id="5_gq7aj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ef4di"]
 
@@ -23,6 +24,16 @@ shape = SubResource("RectangleShape2D_ef4di")
 [node name="input component" type="Node2D" parent="Character Component" unique_id=784684354]
 position = Vector2(-284, -388)
 script = ExtResource("2_hdeyt")
+
+[node name="combat component" type="Node2D" parent="Character Component" unique_id=2097285485]
+script = ExtResource("5_gq7aj")
+
+[node name="attack 1" type="ColorRect" parent="Character Component/combat component" unique_id=797879346]
+offset_left = 21.0
+offset_top = -20.0
+offset_right = 61.0
+offset_bottom = 20.0
+color = Color(1, 0.25, 0.25, 1)
 
 [node name="Camera2D" type="Camera2D" parent="Character Component" unique_id=421856652 node_paths=PackedStringArray("character")]
 position = Vector2(1, 0)

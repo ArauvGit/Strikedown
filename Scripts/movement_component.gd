@@ -11,7 +11,6 @@ var time_variable: float = 100
 func _ready() -> void:
 	parent = get_parent()
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	horizontal_movement(delta) 

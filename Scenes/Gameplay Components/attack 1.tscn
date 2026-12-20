@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cvas3fnyj3g6x"]
+
+[ext_resource type="Script" uid="uid://d0jr06gci1qem" path="res://Scripts/attack_1.gd" id="1_q07vt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fdpvl"]
+size = Vector2(40, 40)
+
+[node name="attack 1" type="Node2D" unique_id=1483030837]
+script = ExtResource("1_q07vt")
+
+[node name="temporary display" type="ColorRect" parent="." unique_id=2030490140]
+offset_left = 21.0
+offset_top = -20.0
+offset_right = 61.0
+offset_bottom = 20.0
+color = Color(1, 0.25, 0.25, 1)
+
+[node name="collision area" type="Area2D" parent="temporary display" unique_id=386971245]
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="temporary display/collision area" unique_id=2052440954]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_fdpvl")
