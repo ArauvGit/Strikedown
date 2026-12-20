@@ -17,4 +17,4 @@ func toggle_attack():
 
 func _on_collision_area_body_entered(body: Node2D) -> void:
 	combat_component.attack.connect(body.take_damage)
-	combat_component.attack.emit(5)
+	combat_component.attack.emit(20)
