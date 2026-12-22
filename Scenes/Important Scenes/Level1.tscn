@@ -26,6 +26,8 @@ position = Vector2(284, 388)
 shape = SubResource("RectangleShape2D_ef4di")
 
 [node name="movement_component" parent="Character Component" unique_id=1436468275 instance=ExtResource("3_gq7aj")]
+SPEED = 150.0
+JUMP_VELOCITY = -300.0
 
 [node name="input component" type="Node2D" parent="Character Component" unique_id=784684354]
 position = Vector2(-284, -388)
@@ -54,31 +56,31 @@ character = NodePath("..")
 position = Vector2(0, 555)
 shape = SubResource("WorldBoundaryShape2D_sdnvj")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=2026327843]
-offset_left = 398.0
-offset_top = 522.0
-offset_right = 438.0
-offset_bottom = 562.0
-color = Color(0.13999999, 0.39799994, 1, 1)
-
-[node name="body" type="StaticBody2D" parent="ColorRect" unique_id=1062494908 node_paths=PackedStringArray("health_bar")]
+[node name="body" type="CharacterBody2D" parent="." unique_id=1878644487 node_paths=PackedStringArray("health_bar")]
+position = Vector2(398, 522)
 collision_layer = 3
 script = ExtResource("8_lqdqt")
 max_health = 100.0
 health = 100.0
 health_bar = NodePath("health")
 
-[node name="health" parent="ColorRect/body" unique_id=1998450155 node_paths=PackedStringArray("body") instance=ExtResource("8_2615l")]
+[node name="ColorRect" type="ColorRect" parent="body" unique_id=2026327843]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.13999999, 0.39799994, 1, 1)
+
+[node name="health" parent="body" unique_id=1998450155 node_paths=PackedStringArray("body") instance=ExtResource("8_2615l")]
 offset_left = -58.0
 offset_top = -32.0
 offset_right = 109.0
 offset_bottom = -5.0
 body = NodePath("..")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorRect/body" unique_id=1599071113]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="body" unique_id=1599071113]
 position = Vector2(20.5, 21)
 shape = SubResource("RectangleShape2D_lqdqt")
 
+[connection signal="direction" from="Character Component/input component" to="Character Component/movement_component" method="movement_direction"]
 [connection signal="input_pressed" from="Character Component/input component" to="Character Component/movement_component" method="trigger"]
 [connection signal="input_pressed" from="Character Component/input component" to="Character Component/combat component" method="trigger"]
 

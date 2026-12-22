@@ -1,9 +1,10 @@
 extends Node2D
-signal attack(damage: int)
+signal attack(damage: int, direction: Vector2)
 
 @export var character: CharacterBody2D
 @export var attack_1: Node2D
 var attacking: bool = false
+var directions = Vector2(0, 0)
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
@@ -13,10 +14,16 @@ func _ready() -> void:
 
 
 func trigger(input: Variant) -> void:
-	if character.velocity:
-		position.x = 60 * character.velocity.normalized().x
+	directions = Input.get_vector(
+		"game_move_left",
+		"game_move_right",
+		"game_jump",
+		"game_down",
+	)
+	if directions:
+		self.position = Vector2(40, 40) * directions
 	else:
-		position = Vector2(60, 0) # replace with a flip h check
+		self.position = Vector2(40, 0)
 	if not attacking:
 		match input:
 			var x when x == "game_attack_1":
