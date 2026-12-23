@@ -15,13 +15,12 @@ func _physics_process(delta: float) -> void:
 	manage_all_directions()
 
 func manage_all_directions():
-	var direction_list = [
+	var directions = Input.get_vector(
 		"game_move_left",
 		"game_move_right",
-		"game_jump",
+		"game_up",
 		"game_down"
-	]
-	var directions = Input.get_vector.callv(direction_list)
+	)
 	direction.emit(directions)
 	
 	

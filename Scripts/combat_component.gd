@@ -1,5 +1,5 @@
 extends Node2D
-signal attack(damage: int, direction: Vector2)
+signal attack(damage: int, direction: Vector2, impact_force: Vector2)
 
 @export var character: CharacterBody2D
 @export var attack_1: Node2D
@@ -17,7 +17,7 @@ func trigger(input: Variant) -> void:
 	directions = Input.get_vector(
 		"game_move_left",
 		"game_move_right",
-		"game_jump",
+		"game_up",
 		"game_down",
 	)
 	if directions:

@@ -38,7 +38,8 @@ script = ExtResource("5_gq7aj")
 character = NodePath("..")
 attack_1 = NodePath("attack 1")
 
-[node name="attack 1" parent="Character Component/combat component" unique_id=1483030837 node_paths=PackedStringArray("combat_component") instance=ExtResource("6_dyxl5")]
+[node name="attack 1" parent="Character Component/combat component" unique_id=1483030837 node_paths=PackedStringArray("movement_component", "combat_component") instance=ExtResource("6_dyxl5")]
+movement_component = NodePath("../../movement_component")
 combat_component = NodePath("..")
 toggle_time = 0.2
 
@@ -79,6 +80,12 @@ body = NodePath("..")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="body" unique_id=1599071113]
 position = Vector2(20.5, 21)
 shape = SubResource("RectangleShape2D_lqdqt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1615503129]
+offset_left = 297.0
+offset_top = 409.0
+offset_right = 337.0
+offset_bottom = 449.0
 
 [connection signal="direction" from="Character Component/input component" to="Character Component/movement_component" method="movement_direction"]
 [connection signal="input_pressed" from="Character Component/input component" to="Character Component/movement_component" method="trigger"]

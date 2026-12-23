@@ -1,4 +1,5 @@
 extends Node2D
+@export var movement_component: Node2D
 @export var combat_component: Node2D
 @export var display: ColorRect
 @export var collision_area: Area2D
@@ -16,5 +17,4 @@ func toggle_attack():
 
 
 func _on_collision_area_body_entered(body: Node2D) -> void:
-	combat_component.attack.connect(body.take_damage)
-	combat_component.attack.emit(20, combat_component.directions)
+	body.take_damage(20, combat_component.directions, Vector2(1, 2))
